@@ -103,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         pp.leftMargin = dp(8); tools.addView(play, pp);
         root.addView(tools);
 
-        root.addView(sectionTitle("TIMELINE", "CLIPES"));
+        sectionTitle("TIMELINE", "CLIPES");
         clipList = new LinearLayout(this);
         clipList.setOrientation(LinearLayout.VERTICAL);
         clipList.setPadding(dp(10), dp(8), dp(10), dp(8));
@@ -269,12 +269,12 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private TextView sectionTitle(String a,String b) {
+    private void sectionTitle(String a,String b) {
         LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
         TextView left=text(a,12,WHITE,true); row.addView(left);
         TextView right=text(b,10,ORANGE,true); right.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
         row.addView(right,new LinearLayout.LayoutParams(0,-2,1));
-        root.addView(row); return left;
+        root.addView(row);
     }
     private Button button(String label, boolean primary) {
         Button b=new Button(this); b.setText(label); b.setTextSize(12); b.setAllCaps(false); b.setTextColor(WHITE);
